@@ -1,68 +1,10 @@
 import { useState, useRef, useEffect } from 'react'
-import {Chatbot} from 'supersimpledev'
+import { ChatInput } from './components/Chatinput';
 import RobotProfImage from './assets/robot.png';
 import UserProfileImage from './assets/user.png';
 import './App.css'
 
 
- function ChatInput({ chatMessages, setChatMessages }) {
-        const [inputText, setInputText] = useState('');
-
-        function saveInputText(event) {
-          setInputText(event.target.value);
-        }
-
-        async function sendMessage() {
-          const newChatMessages = [
-            ...chatMessages,
-            {
-              message: inputText,
-              sender: 'user',
-              id: crypto.randomUUID()
-            }
-          ];
-
-          setChatMessages(newChatMessages);
-
-          const response = await Chatbot.getResponseAsync(inputText);
-          setChatMessages([
-            ...newChatMessages,
-            {
-              message: response,
-              sender: 'robot',
-              id: crypto.randomUUID()
-            }
-          ]);
-
-          setInputText('');
-        }
-
-        function handleKeyDown(event){
-          if(event.key === 'Enter'){
-            sendMessage();
-          }
-          if(event.key === 'Escape'){
-            setInputText('');
-          }
-        }
-
-        return (
-          <div className="chat-input-container">
-            <input
-              placeholder="Send a message to Chatbot"
-              size="30"
-              onChange={saveInputText}
-              onKeyDown = {handleKeyDown}
-              value={inputText}
-              className="chat-input"
-            />
-            <button
-              onClick={sendMessage}
-              className="send-button"
-            >Send</button>
-          </div>
-        );
-      }
 
       function ChatMessage({ message, sender }) {
         // const message = props.message;
