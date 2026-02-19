@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import {Chatbot} from 'supersimpledev'
+import RobotProfImage from './assets/robot.png';
+import UserProfileImage from './assets/user.png';
 import './App.css'
+
 
  function ChatInput({ chatMessages, setChatMessages }) {
         const [inputText, setInputText] = useState('');
@@ -84,13 +87,14 @@ import './App.css'
               : 'chat-message-robot'
           }>
             {sender === 'robot' && (
-              <img src="robot.png" className="chat-message-profile" />
+              <img src={RobotProfImage}className="chat-message-profile" />
             )}
             <div className="chat-message-text">
               {message}
             </div>
             {sender === 'user' && (
-              <img src="user.png" className="chat-message-profile" />
+              <img src={UserProfileImage}
+              className="chat-message-profile" />
             )}
           </div>
         );
