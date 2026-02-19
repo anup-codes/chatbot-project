@@ -1,46 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { ChatInput } from './components/Chatinput';
-import RobotProfImage from './assets/robot.png';
-import UserProfileImage from './assets/user.png';
+import { ChatMessage } from './components/CharMessage';
 import './App.css'
 
-
-
-      function ChatMessage({ message, sender }) {
-        // const message = props.message;
-        // const sender = props.sender;
-        // const { message, sender } = props;
-
-        /*
-        if (sender === 'robot') {
-          return (
-            <div>
-              <img src="robot.png" width="50" />
-              {message}
-            </div>
-          );
-        }
-        */
-
-        return (
-          <div className={
-            sender === 'user'
-              ? 'chat-message-user'
-              : 'chat-message-robot'
-          }>
-            {sender === 'robot' && (
-              <img src={RobotProfImage}className="chat-message-profile" />
-            )}
-            <div className="chat-message-text">
-              {message}
-            </div>
-            {sender === 'user' && (
-              <img src={UserProfileImage}
-              className="chat-message-profile" />
-            )}
-          </div>
-        );
-      }
 
       function ChatMessages({ chatMessages }) {
         const chatMessagesRef = useRef(null);
