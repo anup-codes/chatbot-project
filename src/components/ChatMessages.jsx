@@ -1,6 +1,8 @@
    import {  useRef, useEffect } from 'react'
    import { ChatMessage } from './ChatMessage';
-  function ChatMessages({ chatMessages }) {
+   import './ChatMessages.css'
+
+   export function ChatMessages({ chatMessages }) {
         const chatMessagesRef = useRef(null);
 
         useEffect(() => {

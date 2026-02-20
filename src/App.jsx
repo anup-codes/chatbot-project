@@ -1,6 +1,6 @@
-import { useState, } from 'react'
-import { ChatInput } from './components/Chatinput';
-import { ChatMessages } from './components/ChatMessages';
+import { useState } from 'react'
+import { ChatInput } from './components/ChatInput';
+import {ChatMessages} from './components/ChatMessages'; 
 import './App.css'
 
 
